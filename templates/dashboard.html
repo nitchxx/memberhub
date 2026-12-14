@@ -1,0 +1,517 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Book Collection | MemberHub{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-4 px-lg-5 py-5"
+     style="background: #FAF7FC; min-height: 100vh;">
+
+    <!-- Welcome Section -->
+    <div class="row align-items-center mb-5">
+
+        <div class="col-md-8">
+
+            <span class="font-weight-bold"
+                  style="color: #C13584; letter-spacing: 2px;">
+                MEMBERHUB LIBRARY
+            </span>
+
+            <h1 class="font-weight-bold mt-2"
+                style="color: #30213B; font-size: 36px;">
+                Welcome back, {{ request.user.username }}!
+            </h1>
+
+            <p class="text-muted mt-2">
+                Discover your next favourite book. Explore stories,
+                knowledge and inspiration.
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-md-right mt-3 mt-md-0">
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit"
+                        class="btn text-white font-weight-bold px-4 py-2"
+                        style="background: linear-gradient(45deg, #833AB4, #E1306C, #F77737); border-radius: 25px;">
+                    Logout
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Search Section -->
+    <div class="card border-0 shadow-sm mb-5"
+         style="border-radius: 20px;">
+
+        <div class="card-body p-4">
+
+            <h4 class="font-weight-bold mb-3"
+                style="color: #833AB4;">
+                Find Your Next Read
+            </h4>
+
+            <div class="input-group">
+
+                <input type="text"
+                       id="bookSearch"
+                       class="form-control form-control-lg border-0"
+                       placeholder="Search books by title or author..."
+                       style="background: #F7F1FA; border-radius: 12px;">
+
+                <div class="input-group-append">
+                    <button class="btn text-white px-4"
+                            type="button"
+                            style="background: #833AB4; border-radius: 12px;">
+                        Search
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Category Section -->
+    <div class="mb-4">
+
+        <h4 class="font-weight-bold mb-3"
+            style="color: #30213B;">
+            Explore Categories
+        </h4>
+
+        <div class="d-flex flex-wrap">
+
+            <button class="btn btn-sm category-btn active m-1"
+                    data-category="All">All Books</button>
+
+            <button class="btn btn-sm category-btn m-1"
+                    data-category="Technology">Technology</button>
+
+            <button class="btn btn-sm category-btn m-1"
+                    data-category="Fiction">Fiction</button>
+
+            <button class="btn btn-sm category-btn m-1"
+                    data-category="Science">Science</button>
+
+            <button class="btn btn-sm category-btn m-1"
+                    data-category="Self Help">Self Help</button>
+
+            <button class="btn btn-sm category-btn m-1"
+                    data-category="Business">Business</button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Book Collection -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+            <h3 class="font-weight-bold"
+                style="color: #30213B;">
+                Popular Book Collection
+            </h3>
+
+            <p class="text-muted mb-0">
+                Handpicked books worth exploring.
+            </p>
+        </div>
+
+        <span class="badge badge-pill px-3 py-2"
+              style="background: #FCE4F0; color: #C13584;">
+            6 Books
+        </span>
+
+    </div>
+
+
+    <div class="row" id="bookCollection">
+
+
+        <!-- Book 1 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Technology">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780132350884-L.jpg"
+                     class="card-img-top"
+                     alt="Clean Code book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #F2EAF8;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #F3E5F5; color: #833AB4;">
+                        Technology
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        Clean Code
+                    </h5>
+
+                    <p class="text-muted small">
+                        Robert C. Martin
+                    </p>
+
+                    <p class="text-secondary small">
+                        A practical guide to writing clean, readable
+                        and maintainable software.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 2008
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Book 2 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Technology">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780134685991-L.jpg"
+                     class="card-img-top"
+                     alt="Effective Java book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #F2EAF8;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #F3E5F5; color: #833AB4;">
+                        Technology
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        Effective Java
+                    </h5>
+
+                    <p class="text-muted small">
+                        Joshua Bloch
+                    </p>
+
+                    <p class="text-secondary small">
+                        Learn practical techniques and best practices
+                        for writing better Java programs.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 2017
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Book 3 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Fiction">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg"
+                     class="card-img-top"
+                     alt="The Great Gatsby book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #FCEBF2;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #FCE4EC; color: #C13584;">
+                        Fiction
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        The Great Gatsby
+                    </h5>
+
+                    <p class="text-muted small">
+                        F. Scott Fitzgerald
+                    </p>
+
+                    <p class="text-secondary small">
+                        A timeless story of ambition, wealth,
+                        love and the American Dream.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 1925
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Book 4 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Science">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780553380163-L.jpg"
+                     class="card-img-top"
+                     alt="A Brief History of Time book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #EAF0FC;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #E3EDFF; color: #315DA8;">
+                        Science
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        A Brief History of Time
+                    </h5>
+
+                    <p class="text-muted small">
+                        Stephen Hawking
+                    </p>
+
+                    <p class="text-secondary small">
+                        Explore the universe, black holes,
+                        time and the origins of existence.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 1988
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Book 5 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Self Help">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg"
+                     class="card-img-top"
+                     alt="Atomic Habits book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #FFF0E5;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #FFF0E5; color: #D66A28;">
+                        Self Help
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        Atomic Habits
+                    </h5>
+
+                    <p class="text-muted small">
+                        James Clear
+                    </p>
+
+                    <p class="text-secondary small">
+                        Discover how small daily improvements
+                        can create remarkable results.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 2018
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Book 6 -->
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4 book-item"
+             data-category="Business">
+
+            <div class="card h-100 border-0 shadow-sm book-card"
+                 style="border-radius: 18px; overflow: hidden;">
+
+                <img src="https://covers.openlibrary.org/b/isbn/9780062316110-L.jpg"
+                     class="card-img-top"
+                     alt="Sapiens book cover"
+                     style="height: 250px; object-fit: contain; padding: 15px; background: #F9EBDD;">
+
+                <div class="card-body">
+
+                    <span class="badge mb-2"
+                          style="background: #FFF0E5; color: #D66A28;">
+                        Business
+                    </span>
+
+                    <h5 class="font-weight-bold">
+                        Sapiens
+                    </h5>
+
+                    <p class="text-muted small">
+                        Yuval Noah Harari
+                    </p>
+
+                    <p class="text-secondary small">
+                        An exploration of human history,
+                        society and civilization.
+                    </p>
+
+                    <small class="text-muted">
+                        Published: 2011
+                    </small>
+
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <!-- No Results Message -->
+    <div id="noResults"
+         class="text-center py-5"
+         style="display: none;">
+
+        <h5 class="font-weight-bold"
+            style="color: #833AB4;">
+            No books found!
+        </h5>
+
+        <p class="text-muted">
+            Try another title, author or category.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- Custom Styling -->
+<style>
+
+    .book-card {
+        transition: all 0.3s ease;
+    }
+
+    .book-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(131, 58, 180, 0.15) !important;
+    }
+
+    .category-btn {
+        border-radius: 20px;
+        padding: 9px 18px;
+        background: white;
+        color: #833AB4;
+        border: 1px solid #E8D9F0;
+        font-weight: 600;
+    }
+
+    .category-btn:hover,
+    .category-btn.active {
+        color: white;
+        background: linear-gradient(45deg, #833AB4, #E1306C);
+        border-color: transparent;
+    }
+
+</style>
+
+
+<!-- Search and Category Filter -->
+<script>
+
+    const searchInput = document.getElementById('bookSearch');
+
+    const categoryButtons = document.querySelectorAll('.category-btn');
+
+    const bookItems = document.querySelectorAll('.book-item');
+
+    const noResults = document.getElementById('noResults');
+
+    let selectedCategory = 'All';
+
+    function filterBooks() {
+
+        const searchValue = searchInput.value.toLowerCase();
+
+        let visibleCount = 0;
+
+        bookItems.forEach(function(book) {
+
+            const title = book.querySelector('h5').textContent.toLowerCase();
+
+            const author = book.querySelector('.text-muted').textContent.toLowerCase();
+
+            const category = book.dataset.category;
+
+            const matchesSearch =
+                title.includes(searchValue) ||
+                author.includes(searchValue);
+
+            const matchesCategory =
+                selectedCategory === 'All' ||
+                category === selectedCategory;
+
+            if (matchesSearch && matchesCategory) {
+
+                book.style.display = '';
+
+                visibleCount++;
+
+            } else {
+
+                book.style.display = 'none';
+
+            }
+
+        });
+
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+
+    }
+
+    searchInput.addEventListener('input', filterBooks);
+
+    categoryButtons.forEach(function(button) {
+
+        button.addEventListener('click', function() {
+
+            categoryButtons.forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+
+            this.classList.add('active');
+
+            selectedCategory = this.dataset.category;
+
+            filterBooks();
+
+        });
+
+    });
+
+</script>
+
+{% endblock %}
