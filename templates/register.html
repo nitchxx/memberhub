@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Sign Up | MemberHub{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-12 col-md-9 col-lg-7 col-xl-6">
+
+            <div class="card border-0 shadow-lg"
+                 style="border-radius: 24px;">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-5">
+
+                        <h2 class="font-weight-bold"
+                            style="color: #833AB4; font-size: 32px;">
+                            Create Your Account
+                        </h2>
+
+                        <p class="text-muted mt-2">
+                            Join MemberHub and connect with your community.
+                        </p>
+
+                    </div>
+
+                    {% if success %}
+                        <div class="alert alert-success">
+                            Account created successfully!
+                        </div>
+                    {% endif %}
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        {% for field in form %}
+
+                            <div class="form-group mb-4">
+
+                                <label class="font-weight-bold mb-2">
+                                    {{ field.label }}
+                                </label>
+
+                                {{ field }}
+
+                                {% for error in field.errors %}
+                                    <small class="text-danger d-block mt-2">
+                                        {{ error }}
+                                    </small>
+                                {% endfor %}
+
+                            </div>
+
+                        {% endfor %}
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit"
+                                class="btn btn-block text-white font-weight-bold py-3 mt-4"
+                                style="
+                                background: linear-gradient(45deg, #833AB4, #E1306C, #F77737);
+                                border-radius: 30px;
+                                font-size: 17px;">
+
+                            Create Account
+
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+
+                        <span class="text-muted">
+                            Already have an account?
+                        </span>
+
+                        <a href="#"
+                           class="font-weight-bold"
+                           style="color: #C13584;">
+                            Login
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
