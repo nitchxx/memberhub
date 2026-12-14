@@ -25,7 +25,7 @@
         <ul class="navbar-nav ml-auto align-items-lg-center">
 
             <li class="nav-item">
-                <a class="nav-link mx-2" href="#">Home</a>
+                <a class="nav-link mx-2" href="{% url 'home' %}">Home</a>
             </li>
 
             <li class="nav-item">
@@ -34,7 +34,7 @@
 
             <li class="nav-item">
                 <a class="btn text-white mx-2 px-4"
-                   href="#"
+                   href="{% url 'register' %}"
                    style="
                    background: linear-gradient(45deg, #833AB4, #E1306C, #F77737);
                    border-radius: 25px;">
@@ -44,7 +44,7 @@
 
             <li class="nav-item">
                 <a class="btn btn-outline-dark mx-2 px-4"
-                   href="#"
+                   href="{% url 'login' %}"
                    style="border-radius: 25px;">
                     Login
                 </a>
